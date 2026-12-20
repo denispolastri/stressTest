@@ -17,4 +17,6 @@ type Report struct {
 	Failed int
 	// Duration é o tempo decorrido durante a execução completa.
 	Duration time.Duration
+	// Url é o endereço de destino das requisições.
+	Url string
 }

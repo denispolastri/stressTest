@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"net/http"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/denispolastri/stresstest/internal/domain"
@@ -67,10 +68,14 @@ func doNotFollowRedirects(_ *http.Request, _ []*http.Request) error {
 
 // printReport apresenta o resumo e os códigos HTTP em ordem crescente.
 func printReport(output io.Writer, report domain.Report) {
-	fmt.Fprintln(output, "Relatório do teste de carga")
+	numberOfDashes := 115
+	fmt.Fprintln(output, strings.Repeat("-", numberOfDashes))
+	fmt.Fprintf(output, "Relatório do teste de carga\n")
+	fmt.Fprintf(output, "URL acessada: %s\n", report.Url)
 	fmt.Fprintf(output, "Tempo total: %s\n", report.Duration.Round(time.Millisecond))
 	fmt.Fprintf(output, "Total de requests realizados: %d\n", report.Completed)
 	fmt.Fprintf(output, "Requests com status HTTP 200: %d\n", report.Status200)
+	fmt.Fprintln(output, strings.Repeat("-", numberOfDashes))
 
 	statusCodes := make([]int, 0, len(report.StatusCodes))
 	for status := range report.StatusCodes {

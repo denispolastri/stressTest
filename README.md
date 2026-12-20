@@ -1,5 +1,7 @@
 # Stress Test
 
+Desafio técnico Stress Test do curso Pós Go Expert da FullCycle.
+
 CLI em Go para executar testes de carga HTTP com uma quantidade configurável de requisições e concorrência.
 
 ## Requisitos
@@ -9,11 +11,13 @@ CLI em Go para executar testes de carga HTTP com uma quantidade configurável de
 
 ## Uso com Docker
 
-Construa a imagem na raiz do repositório:
+`docker run` não constrói a imagem automaticamente. Primeiro, na raiz do repositório, construa-a com a tag `stresstest`:
 
 ```bash
 docker build -t stresstest .
 ```
+
+Sempre que alterar o código-fonte, execute novamente esse build antes de usar `docker run`, para atualizar o executável que está dentro da imagem.
 
 Execute o teste informando uma URL, o número total de requisições e o limite de chamadas simultâneas:
 
@@ -32,6 +36,10 @@ docker run --rm stresstest --url https://example.com --requests 100 --concurrenc
 ```bash
 go run ./cmd/stresstest --url=http://localhost:8080 --requests=1000 --concurrency=10
 ```
+
+## Depuração no VS Code
+
+A configuração `.vscode/launch.json` já aponta o depurador para `cmd/stresstest`, que é o pacote executável. Pressione **F5** e, se necessário, ajuste os argumentos `--url`, `--requests` e `--concurrency` nessa configuração para apontar ao serviço que deseja testar.
 
 ## Saída e comportamento
 

@@ -19,6 +19,18 @@ type HTTPDoer interface {
 	Get(url string) (*http.Response, error)
 }
 
+// requestResult representa o resultado individual de uma requisição.
+type requestResult struct {
+	// id identifica a requisição dentro da execução.
+	id int
+	// status contém o código HTTP recebido, quando disponível.
+	status int
+	// duration mede o tempo gasto pela requisição.
+	duration time.Duration
+	// err contém um erro de transporte ou leitura, se houver.
+	err error
+}
+
 // Run distribui exatamente a quantidade solicitada de requisições entre os workers.
 func Run(target string, requests, concurrency int, client HTTPDoer, logger *slog.Logger) (domain.Report, error) {
 	if err := validate(target, requests, concurrency, client, logger); err != nil {
@@ -28,6 +40,7 @@ func Run(target string, requests, concurrency int, client HTTPDoer, logger *slog
 	report := domain.Report{
 		Requested:   requests,
 		StatusCodes: make(map[int]int),
+		Url:         target,
 	}
 	jobs := make(chan int)
 	workerCount := min(concurrency, requests)
@@ -89,18 +102,6 @@ func validate(target string, requests, concurrency int, client HTTPDoer, logger 
 		return fmt.Errorf("logger não pode ser nulo")
 	}
 	return nil
-}
-
-// requestResult representa o resultado individual de uma requisição.
-type requestResult struct {
-	// id identifica a requisição dentro da execução.
-	id int
-	// status contém o código HTTP recebido, quando disponível.
-	status int
-	// duration mede o tempo gasto pela requisição.
-	duration time.Duration
-	// err contém um erro de transporte ou leitura, se houver.
-	err error
 }
 
 // performRequest executa uma chamada HTTP, consome seu corpo e registra seu resultado.

@@ -35,6 +35,13 @@ func TestRunCountsRedirectsWithoutFollowingThem(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Run retornou erro: %v", err)
 	}
+	separator := strings.Repeat("-", 150)
+	if got := strings.Count(output.String(), separator); got != 2 {
+		t.Errorf("quantidade de linhas separadoras de 150 caracteres = %d, esperado 2", got)
+	}
+	if !strings.Contains(output.String(), "URL acessada: "+server.URL+"/redirect") {
+		t.Errorf("relatório não contém a URL acessada: %s", output.String())
+	}
 	if !strings.Contains(output.String(), "Total de requests realizados: 3") {
 		t.Errorf("relatório não contabilizou todas as chamadas: %s", output.String())
 	}
