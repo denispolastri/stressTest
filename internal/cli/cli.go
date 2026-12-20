@@ -75,7 +75,6 @@ func printReport(output io.Writer, report domain.Report) {
 	fmt.Fprintf(output, "Tempo total: %s\n", report.Duration.Round(time.Millisecond))
 	fmt.Fprintf(output, "Total de requests realizados: %d\n", report.Completed)
 	fmt.Fprintf(output, "Requests com status HTTP 200: %d\n", report.Status200)
-	fmt.Fprintln(output, strings.Repeat("-", numberOfDashes))
 
 	statusCodes := make([]int, 0, len(report.StatusCodes))
 	for status := range report.StatusCodes {
@@ -94,4 +93,5 @@ func printReport(output io.Writer, report domain.Report) {
 	if report.Failed > 0 {
 		fmt.Fprintf(output, "Requests sem resposta HTTP: %d\n", report.Failed)
 	}
+	fmt.Fprintln(output, strings.Repeat("-", numberOfDashes))
 }
